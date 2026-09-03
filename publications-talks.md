@@ -54,7 +54,7 @@ permalink: /publications-talks/
 <div id="publications-list">
 <noscript>
 
-- Jiakai Wang, Raymond A. Mencia, Vladimir E. Manucharyan, Maxim G. Vavilov, "Proposal for erasure conversion in integer fluxonium qubits", arXiv:2603.21003 (2026)
+- Jiakai Wang, Raymond A. Mencia, Vladimir E. Manucharyan, Maxim G. Vavilov, "Erasure Conversion in Integer Fluxonium Qubits", PRX Quantum 7, 020339 (2026)
 - Michael A. Perlin, Vickram N. Premakumar, Jiakai Wang, Mark Saffman, Robert Joynt, "Fault-tolerant measurement-free quantum error correction with multiqubit gates", Phys. Rev. A 108, 062426 (2023)
 
 </noscript>
@@ -62,6 +62,16 @@ permalink: /publications-talks/
 
 <script type="module">
 const ARXIV_IDS = '2007.09804,2603.21003';
+
+// arXiv metadata can lag the version of record. Where a paper is published,
+// the journal's title and citation win over what the API returns.
+const PUBLISHED = {
+    '2603.21003': {
+        title: 'Erasure Conversion in Integer Fluxonium Qubits',
+        journalRef: 'PRX Quantum 7, 020339 (2026)',
+    },
+};
+
 const container = document.getElementById('publications-list');
 
 container.innerHTML = '<p class="loading-msg">Loading publications from arXiv...</p>';
@@ -77,10 +87,12 @@ try {
     const pubs = [];
     entries.forEach(entry => {
         const arxivId = entry.querySelector('id')?.textContent.split('/abs/')[1];
+        const pubOverride = PUBLISHED[arxivId?.replace(/v\d+$/, '')] || {};
         const journalRefNodes = entry.getElementsByTagNameNS('http://arxiv.org/schemas/atom', 'journal_ref');
         const doiNodes = entry.getElementsByTagNameNS('http://arxiv.org/schemas/atom', 'doi');
         const published = entry.querySelector('published')?.textContent;
-        const journalRef = journalRefNodes.length > 0 ? journalRefNodes[0].textContent.trim() : null;
+        const journalRef = pubOverride.journalRef
+            || (journalRefNodes.length > 0 ? journalRefNodes[0].textContent.trim() : null);
         const doi = doiNodes.length > 0 ? doiNodes[0].textContent.trim() : null;
 
         let year;
@@ -92,7 +104,8 @@ try {
         }
 
         pubs.push({
-            title: entry.querySelector('title')?.textContent.trim().replace(/\n/g, ' '),
+            title: pubOverride.title
+                || entry.querySelector('title')?.textContent.trim().replace(/\n/g, ' '),
             authors: Array.from(entry.querySelectorAll('author name')).map(a => a.textContent.trim()),
             arxivId,
             journalRef,
@@ -133,12 +146,13 @@ try {
     console.error('Error loading publications:', e);
     container.innerHTML = `
         <div class="publication-item">
-            <div class="publication-title">Proposal for erasure conversion in integer fluxonium qubits</div>
+            <div class="publication-title">Erasure Conversion in Integer Fluxonium Qubits</div>
             <div class="publication-authors"><strong>Jiakai Wang</strong>, Raymond A. Mencia, Vladimir E. Manucharyan, Maxim G. Vavilov</div>
-            <div class="publication-venue">arXiv:2603.21003 [quant-ph]</div>
+            <div class="publication-venue"><strong>PRX Quantum 7, 020339 (2026)</strong></div>
             <div class="publication-links">
                 <a href="https://arxiv.org/abs/2603.21003" target="_blank">arXiv</a>
                 <a href="https://arxiv.org/pdf/2603.21003.pdf" target="_blank">PDF</a>
+                <a href="https://doi.org/10.1103/jszm-48h7" target="_blank">DOI</a>
             </div>
         </div>
         <div class="publication-item">
