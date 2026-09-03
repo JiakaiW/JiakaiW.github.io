@@ -1,26 +1,24 @@
 # Timeline Projects
-# Data for the gantt chart on the homepage.
-# `theme` must be the id of an entry in research_themes.yml — color is derived
-# client-side from the CSS custom property --theme-{id}.
+# Data for the segmented timeline widget on homepage
 
 projects:
   - title: "Gate optimization method using ML"
     start: "2025-10-01"
     end: "2026-08-30"
     status: "ongoing"
-    theme: "neural"
+    color: "rgb(79, 138, 139)"
     description: "We have a novel method on gate optimization"
 
   - title: "Gate optimization method using tensor network"
     start: "2025-10-01"
     end: "2026-08-30"
     status: "ongoing"
-    theme: "tensor"
+    color: "rgb(79, 138, 139)"
     description: "We have a novel method on gate optimization"
-
+  
   - title: "Fluxonium w/ dispersive erasure detection"
     start: "2024-10-01"
     end: "2026-06-30"
     status: "ongoing"
-    theme: "superconducting"
-    description: "Bring erasure conversion to single-mode superconducting qubit"
+    color: "rgb(107, 123, 139)"
+    description: "Bring erasure conversion to single-mode superconducting qubit"  

@@ -65,7 +65,7 @@ export function autoSizeText() {
  * @function initializeIntroImageClick
  */
 export function initializeIntroImageClick() {
-    const introImage = querySelector('.bio-photo');
+    const introImage = querySelector(`.${CSS_CLASSES.INTRO_IMAGE} img`);
     if (!introImage) return;
     
     introImage.style.cursor = 'pointer';
@@ -109,7 +109,7 @@ export function initializeIntroImageClick() {
         element.style.left = `${x}px`;
         element.style.top = `${y}px`;
         
-        const container = querySelector('.bento-bio-photo-block');
+        const container = querySelector(`.${CSS_CLASSES.INTRO_IMAGE}`);
         if (container) {
             container.appendChild(element);
             

@@ -23,10 +23,8 @@ registerService(SERVICE_NAMES.MOBILE_MENU_MANAGER, mobileMenuManager);
  * @function initPage
  */
 function initPage() {
-    // Sync legacy dark-mode body class with data-mode attribute
-    const mode = document.documentElement.dataset.mode || 'dark';
-    document.documentElement.dataset.mode = mode;
-    document.body.classList.toggle(CSS_CLASSES.DARK_MODE, mode === 'dark');
+    // Always use dark mode
+    document.body.classList.add(CSS_CLASSES.DARK_MODE);
 
     // Set up event delegation for data-action attributes
     setupEventDelegation();

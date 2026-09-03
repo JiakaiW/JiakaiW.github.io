@@ -54,12 +54,26 @@
     min-height: 250px;
     isolation: isolate;
 
-    /* Flat panel */
-    background: var(--panel-bg);
+    /* Liquid Glass - Base Layer */
+    background: linear-gradient(135deg,
+            rgba(93, 143, 179, 0.18) 0%,
+            rgba(137, 207, 240, 0.10) 50%,
+            rgba(46, 46, 46, 0.15) 100%);
+
+    /* Frosted glass blur - enhanced for image background */
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+
     border-radius: var(--radius-xl);
-    border: 1px solid var(--panel-border);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
+    /* Clip distorted background to rounded corners */
+
+    /* Layered shadows for depth */
+    box-shadow:
+        0 8px 32px rgba(93, 143, 179, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
     /* Animation */
     opacity: 0;
@@ -103,25 +117,87 @@
     }
 }
 
-/* No glass pseudo-element layers in flat design */
-.theme-block::before,
+/* Liquid Glass - Highlight Layer (light refraction) */
+.theme-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+    padding: 1.5px;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.3) 0%,
+            rgba(255, 255, 255, 0.1) 40%,
+            rgba(255, 255, 255, 0) 70%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+/* Liquid Glass - Illumination Layer (ambient glow) */
 .theme-block::after {
-    display: none;
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius-xl);
+    background: radial-gradient(circle at 30% 20%,
+            rgba(137, 207, 240, 0.15) 0%,
+            transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.theme-block:hover::before {
+    opacity: 1;
+}
+
+.theme-block:hover::after {
+    opacity: 0.8;
 }
 
 .theme-block:hover {
-    top: -6px;
-    border-color: var(--panel-border-hover);
-    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.60);
-    background: var(--panel-bg-hover);
+    top: -10px;
+    /* Use top instead of transform */
+    /* scale(1.01) removed to avoid transform */
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 20px 48px rgba(93, 143, 179, 0.25),
+        0 8px 16px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg,
+            rgba(93, 143, 179, 0.25) 0%,
+            rgba(137, 207, 240, 0.15) 50%,
+            rgba(46, 46, 46, 0.18) 100%);
 }
 
-/* Theme-specific hover — flat panels share the same hover bg */
+/* Theme-specific glass tints - unified liquid glass effect */
 .theme-block[data-theme="superconducting"]:hover,
 .theme-block[data-theme="qec"]:hover,
 .theme-block[data-theme="tensor"]:hover,
 .theme-block[data-theme="neural"]:hover {
-    background: var(--panel-bg-hover);
+    background: linear-gradient(135deg,
+            rgba(93, 143, 179, 0.25) 0%,
+            rgba(137, 207, 240, 0.15) 50%,
+            rgba(46, 46, 46, 0.18) 100%);
+}
+
+.theme-block[data-theme="superconducting"]:hover::after,
+.theme-block[data-theme="qec"]:hover::after,
+.theme-block[data-theme="tensor"]:hover::after,
+.theme-block[data-theme="neural"]:hover::after {
+    background: radial-gradient(circle at 30% 20%,
+            rgba(137, 207, 240, 0.2) 0%,
+            transparent 60%);
 }
 
 /* Ensure all content is above glass layers */
@@ -142,22 +218,39 @@
     padding-right: 2em;
 }
 
+/* Theme Icon */
 .theme-icon {
     width: 80px;
     height: 80px;
     margin: 0 auto 1em;
-    color: var(--color-accent-primary);
+    color: var(--color-theme-1);
     transition: all 0.4s ease;
     flex-shrink: 0;
-    filter: none;
+    /* Add subtle glow effect */
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 4px currentColor);
 }
 
 .theme-block:hover .theme-icon {
-    transform: scale(1.1);
-    filter: none;
+    transform: scale(1.1) rotate(5deg);
+    /* Enhanced glow on hover */
+    filter: drop-shadow(0 0 16px currentColor) drop-shadow(0 0 8px currentColor) drop-shadow(0 0 4px currentColor);
 }
 
+.theme-block[data-theme="superconducting"] .theme-icon {
+    color: var(--color-theme-1);
+}
 
+.theme-block[data-theme="qec"] .theme-icon {
+    color: var(--color-theme-2);
+}
+
+.theme-block[data-theme="tensor"] .theme-icon {
+    color: var(--color-theme-3);
+}
+
+.theme-block[data-theme="neural"] .theme-icon {
+    color: var(--color-theme-4);
+}
 
 /* Theme Title */
 .theme-title {
@@ -234,6 +327,7 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
+/* Background image for preview projects */
 .preview-project-bg {
     position: absolute;
     top: 0;
@@ -244,12 +338,6 @@
     z-index: 1;
     border-radius: var(--radius-badge);
     pointer-events: none;
-    filter: grayscale(100%) contrast(150%);
-    transition: filter var(--transition-fast);
-}
-
-.preview-project:hover .preview-project-bg {
-    filter: grayscale(0%) contrast(120%);
 }
 
 /* Content wrapper with overlay - dark background when there's an image */
@@ -437,12 +525,6 @@
     object-fit: cover;
     border-radius: var(--radius-badge);
     margin-bottom: 1em;
-    filter: grayscale(100%) contrast(150%);
-    transition: filter var(--transition-fast);
-}
-
-.project-item:hover .project-thumbnail {
-    filter: grayscale(0%) contrast(120%);
 }
 
 .project-content {
