@@ -30,9 +30,3 @@
   description: "arXiv API + Semantic Scholar + HDBSCAN clustering + ForceAtlas2 graph — building a citation graph for LLM context."
   tags: [ml, data, nlp, visualization]
   url: /tech-docs/parsing-all-quant-ph-papers/
-
-- id: thumbnail-prediction
-  title: "Predicting Visual Engagement with MobileNetV3"
-  description: "Fine-tuning a vision model on 209K video thumbnails to predict popularity, with gradual backbone unfreezing and custom PyTorch Lightning callbacks."
-  tags: [ml, vision, pytorch]
-  url: /tech-docs/thumbnail-visual-engagement-prediction/

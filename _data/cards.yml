@@ -7,7 +7,7 @@
   title: FLUXONIUM ERASURE
   tag: research
   badge: PRX QUANTUM
-  glyph: bloch-anim
+  glyph: flux-erasure
   desc: Erasure conversion in integer fluxonium qubits, with Mencia, Manucharyan, Vavilov.
   meta: PRX Quantum 7, 020339 (2026) · talks at APS March Meeting 2024–2026
   links:
@@ -95,12 +95,3 @@
   links:
     - label: Read_
       url: /tech-docs/parsing-all-quant-ph-papers/
-
-- id: thumbnail-prediction
-  title: THUMBNAIL ENGAGEMENT
-  tag: code
-  glyph: conv-grid
-  desc: Fine-tuning MobileNetV3 on 209K video thumbnails to predict popularity.
-  links:
-    - label: Read_
-      url: /tech-docs/thumbnail-visual-engagement-prediction/
