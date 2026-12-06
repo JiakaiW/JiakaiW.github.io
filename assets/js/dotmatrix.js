@@ -57,18 +57,26 @@
     this.cells.fill(0);
     this.drawFn(this);
   };
-  DotFig.prototype.layout = function () {
+  /* Size the backing store for the current devicePixelRatio. Browser zoom changes the ratio
+     after load; drawing at the new ratio into the old-size buffer enlarged and clipped the
+     figures, so every render checks the ratio and resizes the buffer when it has changed. */
+  DotFig.prototype.sizeBuffer = function () {
     var dpr = window.devicePixelRatio || 1;
     var w = this.cols * this.pitch, h = this.rows * this.pitch;
     this.canvas.width = Math.round(w * dpr);
     this.canvas.height = Math.round(h * dpr);
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
+    this.dpr = dpr;
+  };
+  DotFig.prototype.layout = function () {
+    this.sizeBuffer();
     this.render();
   };
   DotFig.prototype.render = function () {
+    if ((window.devicePixelRatio || 1) !== this.dpr) this.sizeBuffer();
     var ctx = this.canvas.getContext('2d');
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = this.dpr;
     var p = this.pitch;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.cols * p, this.rows * p);
@@ -381,6 +389,17 @@
       });
     }, { threshold: 0.25 });
     FIGS.forEach(function (f) { io.observe(f.host); });
+
+    /* re-layout on resize and zoom (zoom changes devicePixelRatio and fires resize) */
+    var resizeQueued = false;
+    window.addEventListener('resize', function () {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(function () {
+        resizeQueued = false;
+        FIGS.forEach(function (f) { f.layout(); });
+      });
+    });
 
     /* re-render on theme change (dark is toggle-only; OS preference does not apply) */
     function rerenderAll() { FIGS.forEach(function (f) { f.build(); f.render(); }); }
