@@ -1,0 +1,18 @@
+{% assign card = include.card %}
+<article class="pcard" data-tag="{{ card.tag }}">
+  <div class="thumb" data-glyph="{{ card.glyph }}"></div>
+  <div class="p-body">
+    <div class="p-row"><span class="p-title">{{ card.title }}</span><span class="p-tag">{{ card.tag }}</span></div>
+    <div class="p-desc">{{ card.desc }}</div>
+    {% if card.meta %}<div class="p-meta">{{ card.meta }}</div>{% endif %}
+    <div class="p-links">
+      {% if card.nolink %}
+      <span class="nolink">{{ card.nolink }}</span>
+      {% else %}
+      {% for link in card.links %}
+      <a href="{{ link.url }}" {% unless link.url contains site.url or link.url == '' or link.url contains '/tech-docs' %}target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</article>

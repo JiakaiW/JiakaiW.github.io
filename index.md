@@ -79,35 +79,19 @@ title: Home
     <div class="sec-left"><span class="sec-label">Work</span></div>
     <span class="sec-aside">papers, talks &amp; posters live on their cards</span>
   </div>
-  <h2 class="sec-title"><span class="prompt">&gt;</span>Research, code, writing</h2>
-
-  <div class="chips" role="group" aria-label="Filter cards">
-    <button data-filter="research" aria-pressed="true">Research</button>
-    <button data-filter="code" aria-pressed="false">Code</button>
-    <button data-filter="tutorial" aria-pressed="false">Tutorials</button>
-  </div>
+  <h2 class="sec-title"><span class="prompt">&gt;</span>Research</h2>
 
   <div class="cards">
-    {% for card in site.data.cards %}
-    <article class="pcard" data-tag="{{ card.tag }}" {% unless card.tag == 'research' %}hidden{% endunless %}>
-      <div class="thumb" data-glyph="{{ card.glyph }}"></div>
-      <div class="p-body">
-        <div class="p-row"><span class="p-title">{{ card.title }}</span><span class="p-tag">{{ card.tag }}</span></div>
-        <div class="p-desc">{{ card.desc }}</div>
-        {% if card.meta %}<div class="p-meta">{{ card.meta }}</div>{% endif %}
-        <div class="p-links">
-          {% if card.nolink %}
-          <span class="nolink">{{ card.nolink }}</span>
-          {% else %}
-          {% for link in card.links %}
-          <a href="{{ link.url }}" {% unless link.url contains site.url or link.url == '' or link.url contains '/tech-docs' %}target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a>
-          {% endfor %}
-          {% endif %}
-        </div>
-      </div>
-    </article>
-    {% endfor %}
+    {% for card in site.data.cards %}{% if card.tag == 'research' %}{% include pcard.html card=card %}{% endif %}{% endfor %}
   </div>
+
+  {% assign older = site.data.cards | where_exp: "c", "c.tag != 'research'" %}
+  <details class="older">
+    <summary><span class="caret">&gt;</span>Earlier projects and tutorials (pre-AI era)<span class="count">code &amp; tutorials · {{ older.size }}</span></summary>
+    <div class="cards">
+      {% for card in older %}{% include pcard.html card=card %}{% endfor %}
+    </div>
+  </details>
 </section>
 
 <!-- ══════════════ FOOTER ══════════════ -->
