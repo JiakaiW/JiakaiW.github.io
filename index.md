@@ -27,13 +27,7 @@ title: Home
     </div>
 
     <aside class="card">
-      <div class="card-head"><span>PORTRAIT.JPG</span><span class="num">GREYSCALE</span></div>
       <div class="portrait"><img src="/photo-grid/images/me.jpg" alt="Jiakai Wang"></div>
-      <div class="card-foot">
-        <div><span>LOC</span><span class="v">Madison, WI</span></div>
-        <div><span>TZ</span><span class="v num">UTC−5</span></div>
-        <div><span>UPTIME</span><span class="v num" id="uptime">—</span></div>
-      </div>
     </aside>
   </div>
 </header>
