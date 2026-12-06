@@ -12,7 +12,7 @@ title: Home
         <span class="cursor" aria-hidden="true"></span>
       </div>
       <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jiakai Wang</h1>
-      <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a><a class="btn primary sm role-btn" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a></p>
+      <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a><a class="btn primary sm role-btn" href="https://jiakaiw.github.io/Jiakai_CV_public_repo/Jiakai_Wang_CV.pdf" target="_blank">Resume_</a></p>
       <p class="thesis">Designing scalable, hardware-efficient fluxonium QPUs keeps me up at night.</p>
 
     </div>
