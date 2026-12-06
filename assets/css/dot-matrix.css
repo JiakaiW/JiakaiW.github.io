@@ -192,6 +192,8 @@ a:hover { border-bottom-color: var(--ink); }
   border-bottom: 1px solid var(--line); aspect-ratio: 1;
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
+a.thumb { cursor: pointer; }
+a.thumb:hover { background: var(--paper); }
 .pcard .thumb canvas { max-width: 100%; height: auto !important; display: block; }
 .pcard .p-body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
 .pcard .p-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
