@@ -80,10 +80,14 @@
     var p = this.pitch;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.cols * p, this.rows * p);
+    if (this.fixedPaper) {               /* figures with fixed colours keep their light look in any theme */
+      ctx.fillStyle = this.fixedPaper;
+      ctx.fillRect(0, 0, this.cols * p, this.rows * p);
+    }
     /* Paint in the color the page actually shows for this element (inherited from var(--ink)).
        Extensions such as Dark Reader recolor the CSS but cannot recolor a canvas; reading the
        computed color makes the dots follow them, as well as the site's own theme toggle. */
-    var ink = getComputedStyle(this.host).color || cssVar('--ink');
+    var ink = this.fixedInk || getComputedStyle(this.host).color || cssVar('--ink');
     ctx.fillStyle = ink;
     ctx.strokeStyle = ink;
     ctx.lineWidth = Math.max(1, p * 0.14);
@@ -359,7 +363,7 @@
       f.line(20, 22, 10, 13);                /* state vector */
       f.set(11, 15, 1); f.set(12, 13, 1);
     },
-    'jj-chain': { cols: 120, rows: 67, pitch: 2, draw: drawJJRender },
+    'jj-chain': { cols: 120, rows: 67, pitch: 2, draw: drawJJRender, ink: '#17171B', paper: '#F0EFEB' },
     'node-grid': function (f) {
       var cs = [10, 20, 30], i, j;
       for (i = 0; i < 3; i++)
@@ -422,7 +426,8 @@
         new DotFig(el, 40, 40, 5, GLYPHS[name]);
       } else if (GLYPHS[name]) {
         var g = GLYPHS[name];
-        new DotFig(el, g.cols, g.rows, g.pitch, g.draw);
+        var fig = new DotFig(el, g.cols, g.rows, g.pitch, g.draw);
+        if (g.ink) { fig.fixedInk = g.ink; fig.fixedPaper = g.paper; fig.render(); }
       }
     });
     if (!reduceMotion && BF.length > 1 && blochFigs.length) {
