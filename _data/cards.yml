@@ -55,11 +55,11 @@
   nolink: IN PREP
 
 - id: processor-lattice
-  title: LATTICE-SCALE DESIGN
+  title: PARAMETER ALLOCATION
   tag: research
   stage: processor
   glyph: node-grid
-  desc: Crosstalk, frequency allocation and yield when many fluxonium qubits share a chip.
+  desc: Analyzing fluxonium spectra to choose circuit parameters for multi-qubit chips.
   meta: in progress
   nolink: IN PROGRESS
 

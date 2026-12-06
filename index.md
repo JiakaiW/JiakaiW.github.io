@@ -31,8 +31,6 @@ title: Home
   </div>
   <h2 class="sec-title"><span class="prompt">&gt;</span>Research</h2>
 
-  <p class="lead">Three layers of one fluxonium processor.</p>
-
   <div class="stages">
     {% for st in site.data.stages %}{% assign sc = site.data.cards | where: "stage", st.id %}
     <div class="stage" style="--n: {{ sc.size }}">
