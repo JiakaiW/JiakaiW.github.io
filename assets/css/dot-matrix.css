@@ -235,15 +235,14 @@ a.thumb { cursor: pointer; }
   padding: 12px 14px; background: var(--paper-2); border-bottom: 1px solid var(--line);
   opacity: 0; pointer-events: none; transition: opacity 0.15s;
 }
-.pcard:hover .p-details-over, .pcard:focus-within .p-details-over { opacity: 1; pointer-events: auto; }
+.pcard.show-details .p-details-over { opacity: 1; pointer-events: auto; }
+@media (hover: hover) {
+  .pcard:hover .p-details-over, .pcard:focus-within .p-details-over { opacity: 1; pointer-events: auto; }
+}
 /* centred when the list fits, scrollable from the top when it does not */
 .p-details-over > :first-child { margin-top: auto; }
 .p-details-over > :last-child { margin-bottom: auto; }
-.p-details-inline { display: none; margin-top: 4px; }
-@media (hover: none) {
-  .p-details-over { display: none; }
-  .p-details-inline { display: flex; }
-}
+.p-details-inline { display: none; }   /* kept for readers without CSS; touch screens tap the thumbnail instead */
 .pcard .thumb { position: relative; }
 .journal-badge {
   position: absolute; top: 10px; left: 10px; z-index: 1;

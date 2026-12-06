@@ -467,6 +467,27 @@
       });
     }
 
+    /* touch screens: the first tap on a thumbnail with details shows them instead of opening the
+       link; a tap on an empty part of the list hides it again; links in the list work as usual */
+    var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    if (noHover) {
+      document.querySelectorAll('.pcard').forEach(function (cardEl) {
+        var over = cardEl.querySelector('.p-details-over');
+        var thumb = cardEl.querySelector('.thumb');
+        if (!over || !thumb) return;
+        thumb.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelectorAll('.pcard.show-details').forEach(function (o) {
+            if (o !== cardEl) o.classList.remove('show-details');
+          });
+          cardEl.classList.toggle('show-details');
+        });
+        over.addEventListener('click', function (e) {
+          if (!e.target.closest('a')) cardEl.classList.remove('show-details');
+        });
+      });
+    }
+
     /* hover: card thumbnails re-print */
     document.querySelectorAll('.pcard').forEach(function (cardEl) {
       cardEl.addEventListener('mouseenter', function () {
