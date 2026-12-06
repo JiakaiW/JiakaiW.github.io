@@ -294,29 +294,15 @@
     drawText(f, Math.round((f.cols - textCols('CHTC')) / 2), 38, 'CHTC');
   }
 
-  /* ── JJ chain card: plan view of two Dolan-bridge junction chains joined at one end ──
-     Islands (first aluminum layer): outlined pads with a light fill. Bridges (second layer):
-     solid strips across each gap, overlapping both neighbouring islands. */
-  function drawJJChainPlan(f) {
-    function island(x0, y0, x1, y1) {
-      f.rect(x0, y0, x1, y1, 1);
-      for (var y = y0 + 1; y < y1; y++) for (var x = x0 + 1; x < x1; x++) f.set(x, y, 2);
-    }
-    function bridge(x0, y0, x1, y1) {
-      for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) f.set(x, y, 1);
-    }
-    var rowsY = [9, 25], k, y0;
-    for (var r = 0; r < 2; r++) {
-      y0 = rowsY[r];
-      for (k = 0; k < 5; k++) {
-        var x0 = 2 + 12 * k;
-        var x1 = (r === 1 && k === 4) ? 62 : x0 + 8;      /* last island of the lower chain reaches the connector */
-        island(x0, y0, x1, y0 + 6);
-        if (k < 4) bridge(x0 + 7, y0 + 2, x0 + 13, y0 + 4);
+  /* ── JJ chain card: the Blender render, dithered to dots (scripts/dither_render.py) ── */
+  function drawJJRender(f) {
+    var fr = window.__JJ_RENDER__ || [];
+    for (var y = 0; y < fr.length && y < f.rows; y++)
+      for (var x = 0; x < fr[y].length && x < f.cols; x++) {
+        var c = fr[y][x];
+        if (c === '0') f.set(x, y, 1);
+        else if (c === '1') f.set(x, y, 2);
       }
-    }
-    island(59, 9, 62, 21);                                 /* connector island from the upper chain */
-    bridge(60, 19, 61, 27);                                /* its junction down to the lower chain */
   }
 
   /* ── glyph registry: card thumbnails ──
@@ -373,7 +359,7 @@
       f.line(20, 22, 10, 13);                /* state vector */
       f.set(11, 15, 1); f.set(12, 13, 1);
     },
-    'jj-chain': { cols: 64, rows: 40, pitch: 3.8, draw: drawJJChainPlan },
+    'jj-chain': { cols: 120, rows: 67, pitch: 2, draw: drawJJRender },
     'node-grid': function (f) {
       var cs = [10, 20, 30], i, j;
       for (i = 0; i < 3; i++)
