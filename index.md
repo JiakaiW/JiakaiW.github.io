@@ -15,22 +15,7 @@ title: Home
       <p class="role">Physics PhD — UW-Madison</p>
       <p class="thesis">Superconducting qubit design and hardware-aware quantum error correction.</p>
 
-      <dl class="defs">
-        <div>
-          <dt>advisor</dt>
-          <dd><a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Prof. Maxim Vavilov ↗</a></dd>
-        </div>
-        <div>
-          <dt>group</dt>
-          <dd>Vavilov Group / Dept. of Physics</dd>
-        </div>
-        <div>
-          <dt>status</dt>
-          <dd><span class="blinker"></span>Open to summer 2027 internships</dd>
-        </div>
-      </dl>
-
-      <p class="latest"><b>latest:</b> talk — selective darkening gate · APS March Meeting 2026</p>
+      <p class="status"><span class="blinker"></span>Open to summer 2027 internships</p>
 
       <div class="actions">
         <a class="btn primary" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a>
@@ -52,15 +37,6 @@ title: Home
     </aside>
   </div>
 </header>
-
-<!-- ══════════════ NOW ══════════════ -->
-<div class="wrap">
-  <div class="now">
-    <h4>Now</h4>
-    <p>Writing up two-qubit gate designs for fluxonium qubits, including CZ gates that work through
-    fixed-frequency transmons. Preprints will be linked here as they are posted.</p>
-  </div>
-</div>
 
 <!-- ══════════════ WORK ══════════════ -->
 <section class="section wrap" id="work">
