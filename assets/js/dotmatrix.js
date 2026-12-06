@@ -84,10 +84,16 @@
       ctx.fillStyle = this.fixedPaper;
       ctx.fillRect(0, 0, this.cols * p, this.rows * p);
     }
-    /* Paint in the color the page actually shows for this element (inherited from var(--ink)).
-       Extensions such as Dark Reader recolor the CSS but cannot recolor a canvas; reading the
-       computed color makes the dots follow them, as well as the site's own theme toggle. */
-    var ink = this.fixedInk || getComputedStyle(this.host).color || cssVar('--ink');
+    /* Dots are painted white and composited with mix-blend-mode: difference, so each dot takes the
+       inverse of whatever is behind it: near-black on light paper, near-white on dark paper. The
+       blend happens after the browser paints the page, so the dots follow the site's theme and any
+       forced recolouring (Samsung Internet's dark mode, Chrome auto-dark, Dark Reader), none of
+       which can recolour a canvas directly. Figures with fixed colours keep their own ink. */
+    var ink = this.fixedInk;
+    if (!ink) {
+      ink = '#ffffff';
+      if (this.canvas.style.mixBlendMode !== 'difference') this.canvas.style.mixBlendMode = 'difference';
+    }
     ctx.fillStyle = ink;
     ctx.strokeStyle = ink;
     ctx.lineWidth = Math.max(1, p * 0.14);
