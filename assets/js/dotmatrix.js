@@ -162,6 +162,9 @@
     'K': ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
     'N': ['#...#', '##..#', '#.#.#', '#.#.#', '#..##', '#...#', '#...#'],
     'W': ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
+    'C': ['.###.', '#...#', '#....', '#....', '#....', '#...#', '.###.'],
+    'H': ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    'T': ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
     ' ': ['...', '...', '...', '...', '...', '...', '...']
   };
   function drawText(f, x0, y0, text) {
@@ -270,6 +273,27 @@
     f.set(ax - 2, y1 - 2, 1); f.set(ax + 2, y1 - 2, 1);
   }
 
+  /* ── Docker + HTCondor card: a whale carrying container boxes, "CHTC" beneath ── */
+  function drawDockerCHTC(f) {
+    var x, y, i;
+    /* containers: 5 / 3 / 1 boxes, each 4x4 with a 1-dot gap */
+    var rows = [[16, [8, 13, 18, 23, 28]], [11, [13, 18, 23]], [6, [23]]];
+    for (i = 0; i < rows.length; i++)
+      rows[i][1].forEach(function (bx) {
+        for (y = rows[i][0]; y < rows[i][0] + 4; y++)
+          for (x = bx; x < bx + 4; x++) f.set(x, y, 1);
+      });
+    /* body: flat deck, rounded head on the left, belly curve, raised tail on the right */
+    f.hline(5, 44, 21, 1);
+    for (x = 4; x <= 46; x += 0.25) f.set(x, 21 + 11 * Math.sin(Math.PI * (x - 4) / 42), 1);
+    f.vline(4, 21, 23, 1);
+    for (i = 0; i <= 10; i++) f.set(44 + i * 0.8, 21 - i * 0.9, 1);
+    f.hline(49, 56, 11, 1); f.set(48, 12, 1); f.set(57, 12, 1);
+    f.set(11, 25, 4);                                              /* eye */
+    /* wordmark */
+    drawText(f, Math.round((f.cols - textCols('CHTC')) / 2), 38, 'CHTC');
+  }
+
   /* ── glyph registry: card thumbnails ──
      Entry is either a draw function (default 40×40 grid, pitch 5)
      or {cols, rows, pitch, draw} for custom geometry. */
@@ -278,6 +302,7 @@
     'ftf-circuit': { cols: 124, rows: 42, pitch: 1.95, draw: drawFTF },
     'gf-gate-blackbox': { cols: 112, rows: 42, pitch: 2.15, draw: drawGFGate },
     'flux-erasure': { cols: 56, rows: 48, pitch: 4.3, draw: drawFluxErasure },
+    'docker-chtc': { cols: 62, rows: 48, pitch: 3.9, draw: drawDockerCHTC },
     'toffoli-cnot': function (f) {
       f.hline(4, 36, 10); f.hline(4, 36, 20); f.hline(4, 36, 30);
       f.vline(14, 10, 33);

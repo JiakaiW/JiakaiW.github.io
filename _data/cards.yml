@@ -81,7 +81,7 @@
 - id: docker-htcondor
   title: DOCKER + HTCONDOR
   tag: tutorial
-  glyph: node-grid
+  glyph: docker-chtc
   desc: Building images, pushing to Docker Hub, and submitting GPU/CPU jobs for large-scale QEC simulations.
   links:
     - label: Read_
