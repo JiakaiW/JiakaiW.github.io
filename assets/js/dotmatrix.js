@@ -294,6 +294,31 @@
     drawText(f, Math.round((f.cols - textCols('CHTC')) / 2), 38, 'CHTC');
   }
 
+  /* ── JJ chain card: plan view of two Dolan-bridge junction chains joined at one end ──
+     Islands (first aluminum layer): outlined pads with a light fill. Bridges (second layer):
+     solid strips across each gap, overlapping both neighbouring islands. */
+  function drawJJChainPlan(f) {
+    function island(x0, y0, x1, y1) {
+      f.rect(x0, y0, x1, y1, 1);
+      for (var y = y0 + 1; y < y1; y++) for (var x = x0 + 1; x < x1; x++) f.set(x, y, 2);
+    }
+    function bridge(x0, y0, x1, y1) {
+      for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) f.set(x, y, 1);
+    }
+    var rowsY = [9, 25], k, y0;
+    for (var r = 0; r < 2; r++) {
+      y0 = rowsY[r];
+      for (k = 0; k < 5; k++) {
+        var x0 = 2 + 12 * k;
+        var x1 = (r === 1 && k === 4) ? 62 : x0 + 8;      /* last island of the lower chain reaches the connector */
+        island(x0, y0, x1, y0 + 6);
+        if (k < 4) bridge(x0 + 7, y0 + 2, x0 + 13, y0 + 4);
+      }
+    }
+    island(59, 9, 62, 21);                                 /* connector island from the upper chain */
+    bridge(60, 19, 61, 27);                                /* its junction down to the lower chain */
+  }
+
   /* ── glyph registry: card thumbnails ──
      Entry is either a draw function (default 40×40 grid, pitch 5)
      or {cols, rows, pitch, draw} for custom geometry. */
@@ -348,10 +373,7 @@
       f.line(20, 22, 10, 13);                /* state vector */
       f.set(11, 15, 1); f.set(12, 13, 1);
     },
-    'jj-chain': function (f) {
-      f.hline(3, 5, 20); f.hline(13, 16, 20); f.hline(24, 27, 20); f.hline(35, 37, 20);
-      jjBoxed(f, 9, 20, 3); jjBoxed(f, 20, 20, 3); jjBoxed(f, 31, 20, 3);
-    },
+    'jj-chain': { cols: 64, rows: 40, pitch: 3.8, draw: drawJJChainPlan },
     'node-grid': function (f) {
       var cs = [10, 20, 30], i, j;
       for (i = 0; i < 3; i++)
