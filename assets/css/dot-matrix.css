@@ -17,6 +17,9 @@
    Paper-light is the site's face regardless of OS preference.
    Raised surfaces go LIGHTER than the page in dark mode so cards
    and panels come forward instead of sinking into the void. */
+/* native UI follows the chosen theme; an explicit light choice opts out of forced darkening */
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 :root[data-theme="dark"] {
   --paper:    #121214;
   --paper-2:  #1A1A1E;

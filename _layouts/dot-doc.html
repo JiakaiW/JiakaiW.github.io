@@ -8,6 +8,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <!-- the site has its own light and dark themes: lets browsers report the system setting and use
+       the site's dark theme instead of force-darkening the page (Samsung Internet, Chrome auto-dark) -->
+  <meta name="color-scheme" content="light dark">
   <script>
     /* pre-paint theme init: follow the system's light/dark setting unless the visitor chose
        otherwise with Invert_ (stored as 'jw-theme'); keep following system changes live. */
