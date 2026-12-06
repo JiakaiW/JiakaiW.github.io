@@ -2,9 +2,9 @@
 <article class="pcard" data-tag="{{ card.tag }}">
   {% assign main = card.href | default: card.links[0].url %}
   {% if main and card.nolink == nil %}
-  <a class="thumb" data-glyph="{{ card.glyph }}" href="{{ main }}" aria-label="{{ card.title }}"{% unless main contains site.url or main contains '/tech-docs' %} target="_blank" rel="noopener"{% endunless %}></a>
+  <a class="thumb" data-glyph="{{ card.glyph }}" href="{{ main }}" aria-label="{{ card.title }}"{% unless main contains site.url or main contains '/tech-docs' %} target="_blank" rel="noopener"{% endunless %}>{% if card.badge %}<span class="journal-badge">{{ card.badge }}</span>{% endif %}</a>
   {% else %}
-  <div class="thumb" data-glyph="{{ card.glyph }}"></div>
+  <div class="thumb" data-glyph="{{ card.glyph }}">{% if card.badge %}<span class="journal-badge">{{ card.badge }}</span>{% endif %}</div>
   {% endif %}
   <div class="p-body">
     <div class="p-row"><span class="p-title">{{ card.title }}</span><span class="p-tag">{{ card.tag }}</span></div>

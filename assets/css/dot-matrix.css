@@ -193,6 +193,12 @@ a:hover { border-bottom-color: var(--ink); }
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 a.thumb { cursor: pointer; }
+.pcard .thumb { position: relative; }
+.journal-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); background: var(--paper-2); border: 1px solid var(--ink); padding: 3px 7px;
+}
 a.thumb:hover { background: var(--paper); }
 .pcard .thumb canvas { max-width: 100%; height: auto !important; display: block; }
 .pcard .p-body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
