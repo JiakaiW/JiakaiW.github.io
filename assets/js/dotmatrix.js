@@ -389,7 +389,7 @@
     var nameHost = document.getElementById('fig-name');
     if (nameHost) {
       var NAME = nameHost.getAttribute('data-name') || 'JIAKAI WANG';
-      new DotFig(nameHost, textCols(NAME) + 2, 7, 10.5, function (f) { drawText(f, 1, 0, NAME); });
+      new DotFig(nameHost, textCols(NAME) + 2, 7, 8, function (f) { drawText(f, 1, 0, NAME); });
     }
 
     /* glyph thumbnails (bloch-anim may appear on multiple cards; one shared clock) */

@@ -93,9 +93,9 @@ a:hover { border-bottom-color: var(--ink); }
 .name-row { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
 .name-canvas canvas { display: block; max-width: 100%; height: auto !important; }
 .cursor {
-  display: inline-block; width: 45px; height: 63px; flex: none; margin-bottom: 3px;
+  display: inline-block; width: 34px; height: 48px; flex: none; margin-bottom: 3px;
   background-image: radial-gradient(var(--ink) 34%, transparent 36%);
-  background-size: 9px 9px;
+  background-size: 6.86px 6.86px;
   animation: blink 1.1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
