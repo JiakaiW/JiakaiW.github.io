@@ -63,7 +63,7 @@
   title: JJ CHAIN VIZ
   tag: tutorial
   glyph: jj-chain
-  desc: A Blender script that renders a stylized Josephson-junction chain chip for talks and papers.
+  desc: Josephson-junction chains with realistic Dolan-bridge junctions, rendered in Blender from Python, for talks and papers.
   links:
     - label: Read_
       url: /tech-docs/blender-JJ-Chain/
