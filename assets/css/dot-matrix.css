@@ -223,6 +223,27 @@ a:hover { border-bottom-color: var(--ink); }
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 a.thumb { cursor: pointer; }
+.thumb-wrap { position: relative; }
+.p-details { display: flex; flex-direction: column; gap: 8px; }
+.p-detail { border-bottom: none; font-size: 10px; line-height: 1.4; color: var(--ink); }
+.p-detail:hover { text-decoration: underline; }
+.p-detail-kind {
+  display: block; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3);
+}
+.p-details-over {
+  position: absolute; inset: 0; z-index: 2; overflow-y: auto;
+  padding: 12px 14px; background: var(--paper-2); border-bottom: 1px solid var(--line);
+  opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.pcard:hover .p-details-over, .pcard:focus-within .p-details-over { opacity: 1; pointer-events: auto; }
+/* centred when the list fits, scrollable from the top when it does not */
+.p-details-over > :first-child { margin-top: auto; }
+.p-details-over > :last-child { margin-bottom: auto; }
+.p-details-inline { display: none; margin-top: 4px; }
+@media (hover: none) {
+  .p-details-over { display: none; }
+  .p-details-inline { display: flex; }
+}
 .pcard .thumb { position: relative; }
 .journal-badge {
   position: absolute; top: 10px; left: 10px; z-index: 1;

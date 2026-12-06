@@ -10,15 +10,27 @@
   badge: PRX QUANTUM
   glyph: flux-erasure
   desc: Erasure conversion in integer fluxonium qubits, with Mencia, Manucharyan, Vavilov.
-  meta: PRX Quantum 7, 020339 (2026) · talks at APS March Meeting 2024–2026
+  meta: PRX Quantum 7, 020339 (2026) · 3 talks, 1 poster
   links:
     - label: PRXQ_
       url: https://journals.aps.org/prxquantum/abstract/10.1103/jszm-48h7
     - label: arXiv_
       url: https://arxiv.org/abs/2603.21003
-    - label: Poster_
+  details:   # shown over the thumbnail on hover; under the text on touch screens
+    - kind: Paper · PRX Quantum 7, 020339 (2026)
+      text: Erasure conversion in integer fluxonium qubits
+      url: https://journals.aps.org/prxquantum/abstract/10.1103/jszm-48h7
+    - kind: Talk · APS Global Physics Summit 2026
+      text: Selective darkening gate for g–f integer fluxonium erasure detection
+      url: https://meetings-archive.aps.org/smt/2026/mar-c04/9/
+    - kind: Talk · APS Global Physics Summit 2025
+      text: Erasure conversion in integer fluxonium qubits
+      url: https://meetings-archive.aps.org/smt/2025/mar-j18/3/
+    - kind: Poster · IMSI Quantum Hardware Workshop 2024
+      text: Detecting leakage in integer fluxonium qubits
       url: /projects/fluxonium_erasure/images/leakage_detection_poster.pdf
-    - label: Slides_
+    - kind: Slides · APS March Meeting 2024
+      text: Leakage detection in integer fluxonium qubits
       url: /projects/fluxonium_erasure/images/APSMM24_fluxonium.pdf
 
 - id: mfqec
@@ -27,13 +39,18 @@
   badge: PHYSICAL REVIEW A
   glyph: toffoli-cnot
   desc: Fault-tolerant QEC with multi-qubit gates and no mid-circuit measurement.
-  meta: Phys. Rev. A 108, 062426 (2023) · talk at APS March Meeting 2024
+  meta: Phys. Rev. A 108, 062426 (2023) · 1 talk
   links:
     - label: PRA_
       url: https://doi.org/10.1103/PhysRevA.108.062426
     - label: arXiv_
       url: https://arxiv.org/abs/2007.09804
-    - label: Slides_
+  details:
+    - kind: Paper · Phys. Rev. A 108, 062426 (2023)
+      text: Fault-tolerant measurement-free quantum error correction with multiqubit gates
+      url: https://doi.org/10.1103/PhysRevA.108.062426
+    - kind: Slides · APS March Meeting 2024
+      text: Fault-tolerant measurement-free quantum error correction with multi-qubit gates
       url: /projects/mfqec/images/APSMM24_MFQEC.pdf
 
 - id: ftf-cz

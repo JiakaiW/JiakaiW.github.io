@@ -27,7 +27,6 @@ title: Home
 <section class="section wrap" id="work">
   <div class="sec-head">
     <div class="sec-left"><span class="sec-label">Work</span></div>
-    <span class="sec-aside">papers, talks &amp; posters live on their cards</span>
   </div>
   <h2 class="sec-title"><span class="prompt">&gt;</span>Research</h2>
 
