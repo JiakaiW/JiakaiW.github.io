@@ -245,6 +245,31 @@
     ground(f, 93, 30);
   }
 
+  /* ── integer-fluxonium potential with its levels (erasure card) ──
+     U(phi) = phi^2/2 - EJ cos(phi): a deep central well and two side wells. The qubit levels are
+     drawn solid (ground state in the central well, the upper side-well level), the erasure level
+     as rings, and an arrow marks the decay from the upper qubit level into the erasure level. */
+  function drawFluxErasure(f) {
+    var C = f.cols, R = f.rows;
+    var PM = 3 * Math.PI, EJ = 12, UMIN = -12.8, UMAX = 21;
+    var EG = -8.6, EE = 9.4, EF = 14.4;
+    function X(p) { return 1 + (p + PM) / (2 * PM) * (C - 3); }
+    function Y(u) { return 7 + (UMAX - u) / (UMAX - UMIN) * (R - 9); }
+    function U(p) { return 0.5 * p * p - EJ * Math.cos(p); }
+    var p;
+    for (p = -PM; p <= PM; p += 0.01) { var u = U(p); if (u <= UMAX) f.set(X(p), Y(u), 2); }
+    function level(E, a, b, v) { for (var q = a; q <= b; q += 0.01) if (U(q) < E) f.set(X(q), Y(E), v); }
+    level(EG, -Math.PI, Math.PI, 1);                                    /* qubit: central well */
+    level(EE, Math.PI, PM, 3); level(EE, -PM, -Math.PI, 3);             /* erasure level (rings) */
+    level(EF, Math.PI, PM, 1); level(EF, -PM, -Math.PI, 1);             /* qubit: side wells */
+    /* decay arrow, just outside the right well's levels */
+    var pe = 2 * Math.PI; while (pe < PM && U(pe) < EF) pe += 0.01;
+    var ax = Math.round(X(pe)) + 2, y0 = Math.round(Y(EF)), y1 = Math.round(Y(EE));
+    f.vline(ax, y0, y1, 1);
+    f.set(ax - 1, y1 - 1, 1); f.set(ax + 1, y1 - 1, 1);          /* V-shaped head */
+    f.set(ax - 2, y1 - 2, 1); f.set(ax + 2, y1 - 2, 1);
+  }
+
   /* ── glyph registry: card thumbnails ──
      Entry is either a draw function (default 40×40 grid, pitch 5)
      or {cols, rows, pitch, draw} for custom geometry. */
@@ -252,6 +277,7 @@
     'fluxonium-transmon': { cols: 104, rows: 42, pitch: 2.3, draw: drawCircuit },
     'ftf-circuit': { cols: 124, rows: 42, pitch: 1.95, draw: drawFTF },
     'gf-gate-blackbox': { cols: 112, rows: 42, pitch: 2.15, draw: drawGFGate },
+    'flux-erasure': { cols: 56, rows: 48, pitch: 4.3, draw: drawFluxErasure },
     'toffoli-cnot': function (f) {
       f.hline(4, 36, 10); f.hline(4, 36, 20); f.hline(4, 36, 30);
       f.vline(14, 10, 33);
