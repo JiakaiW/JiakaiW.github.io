@@ -220,12 +220,40 @@
     ground(f, 104, 30);
   }
 
+  /* ── two fluxonium circuits with an undisclosed coupler: a filled box with a "?" ── */
+  var QMARK = ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'];
+  function drawGFGate(f) {
+    // left fluxonium
+    f.hline(8, 35, 8); f.hline(8, 30, 30);
+    coil(f, 8, 9, 29);
+    f.vline(19, 8, 14); jjBoxed(f, 19, 19, 4); f.vline(19, 24, 30);
+    f.vline(30, 8, 16); capV(f, 30, 18); f.vline(30, 20, 30);
+    ground(f, 19, 30);
+    capH(f, 38, 8); f.hline(41, 43, 8);
+    // black box, with the question mark left empty (2x-scaled 5x7 glyph)
+    var bx0 = 44, bx1 = 68, by0 = 2, by1 = 34, qx = 51, qy = 11;
+    for (var y = by0; y <= by1; y++)
+      for (var x = bx0; x <= bx1; x++) {
+        var r = Math.floor((y - qy) / 2), c = Math.floor((x - qx) / 2);
+        var hole = r >= 0 && r < 7 && c >= 0 && c < 5 && QMARK[r][c] === '#';
+        if (!hole) f.set(x, y, 1);
+      }
+    f.hline(69, 71, 8); capH(f, 74, 8);
+    // right fluxonium (mirror image)
+    f.hline(77, 104, 8); f.hline(82, 104, 30);
+    f.vline(82, 8, 16); capV(f, 82, 18); f.vline(82, 20, 30);
+    f.vline(93, 8, 14); jjBoxed(f, 93, 19, 4); f.vline(93, 24, 30);
+    coil(f, 104, 9, 29);
+    ground(f, 93, 30);
+  }
+
   /* ── glyph registry: card thumbnails ──
      Entry is either a draw function (default 40×40 grid, pitch 5)
      or {cols, rows, pitch, draw} for custom geometry. */
   var GLYPHS = {
     'fluxonium-transmon': { cols: 104, rows: 42, pitch: 2.3, draw: drawCircuit },
     'ftf-circuit': { cols: 124, rows: 42, pitch: 1.95, draw: drawFTF },
+    'gf-gate-blackbox': { cols: 112, rows: 42, pitch: 2.15, draw: drawGFGate },
     'toffoli-cnot': function (f) {
       f.hline(4, 36, 10); f.hline(4, 36, 20); f.hline(4, 36, 30);
       f.vline(14, 10, 33);

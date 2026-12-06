@@ -76,7 +76,7 @@ title: Home
 
   {% assign older = site.data.cards | where_exp: "c", "c.tag != 'research'" %}
   <details class="older">
-    <summary><span class="caret">&gt;</span>Earlier projects and tutorials (pre-AI era)<span class="count">code &amp; tutorials · {{ older.size }}</span></summary>
+    <summary><span class="caret">&gt;</span>Earlier projects and tutorials (from the era with less powerful AI)<span class="count">code &amp; tutorials · {{ older.size }}</span></summary>
     <div class="cards">
       {% for card in older %}{% include pcard.html card=card %}{% endfor %}
     </div>

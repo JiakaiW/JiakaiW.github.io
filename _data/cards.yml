@@ -41,6 +41,14 @@
   meta: manuscript in preparation
   nolink: IN PREP
 
+- id: gf-ifq-gate
+  title: TWO-QUBIT GATE FOR G⁠–⁠F IFQ
+  tag: research
+  glyph: gf-gate-blackbox
+  desc: Two-qubit gates for g–f integer fluxonium qubits.
+  meta: manuscripts in preparation
+  nolink: IN PREP
+
 - id: undergrad-guide
   title: SC QUBIT SIM GUIDE
   tag: tutorial
