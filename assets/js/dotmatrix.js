@@ -300,7 +300,10 @@
 
   /* ── JJ chain card: the Blender render, dithered to dots (scripts/dither_render.py) ── */
   function drawJJRender(f) {
-    var fr = window.__JJ_RENDER__ || [];
+    /* two frames so the picture stays a positive in either theme (Dark Reader's dark counts as dark) */
+    var html = document.documentElement;
+    var dark = cssVar('--scheme') === 'dark' || html.getAttribute('data-darkreader-scheme') === 'dark';
+    var fr = (dark ? window.__JJ_RENDER_DARK__ : window.__JJ_RENDER__) || [];
     for (var y = 0; y < fr.length && y < f.rows; y++)
       for (var x = 0; x < fr[y].length && x < f.cols; x++) {
         var c = fr[y][x];
@@ -363,7 +366,7 @@
       f.line(20, 22, 10, 13);                /* state vector */
       f.set(11, 15, 1); f.set(12, 13, 1);
     },
-    'jj-chain': { cols: 120, rows: 120, pitch: 2.4, draw: drawJJRender, ink: '#17171B', paper: '#F0EFEB' },  /* square, larger than the tile: scales down to fill it */
+    'jj-chain': { cols: 120, rows: 120, pitch: 2.4, draw: drawJJRender },  /* square, larger than the tile: scales down to fill it */
     'node-grid': function (f) {
       var cs = [10, 20, 30], i, j;
       for (i = 0; i < 3; i++)
