@@ -12,7 +12,7 @@ title: Home
         <span class="cursor" aria-hidden="true"></span>
       </div>
       <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jiakai Wang</h1>
-      <p class="role">Physics PhD — UW-Madison</p>
+      <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a></p>
       <p class="thesis">Superconducting qubit design and hardware-aware quantum error correction.</p>
 
       <p class="status"><span class="blinker"></span>Open to summer 2027 internships</p>

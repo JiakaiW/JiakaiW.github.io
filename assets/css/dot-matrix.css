@@ -102,6 +102,8 @@ a:hover { border-bottom-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
 .role { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.role a { color: var(--ink); border-bottom: 1px solid var(--ink-2); }
+.role a:hover { border-bottom-color: var(--ink); }
 .thesis { margin: 0 0 24px; max-width: 52ch; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
 
 .defs { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 36px; margin: 0 0 22px; width: fit-content; }
