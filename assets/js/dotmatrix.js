@@ -80,7 +80,10 @@
     var p = this.pitch;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.cols * p, this.rows * p);
-    var ink = cssVar('--ink');
+    /* Paint in the color the page actually shows for this element (inherited from var(--ink)).
+       Extensions such as Dark Reader recolor the CSS but cannot recolor a canvas; reading the
+       computed color makes the dots follow them, as well as the site's own theme toggle. */
+    var ink = getComputedStyle(this.host).color || cssVar('--ink');
     ctx.fillStyle = ink;
     ctx.strokeStyle = ink;
     ctx.lineWidth = Math.max(1, p * 0.14);
@@ -403,8 +406,18 @@
 
     /* re-render on theme change (dark is toggle-only; OS preference does not apply) */
     function rerenderAll() { FIGS.forEach(function (f) { f.build(); f.render(); }); }
-    new MutationObserver(rerenderAll)
-      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    var rerenderQueued = false;
+    function queueRerender() {
+      if (rerenderQueued) return;
+      rerenderQueued = true;
+      requestAnimationFrame(function () { rerenderQueued = false; rerenderAll(); });
+    }
+    /* theme toggle, and extensions that mark <html> (Dark Reader sets data-darkreader-*) */
+    new MutationObserver(queueRerender)
+      .observe(document.documentElement, { attributes: true });
+    /* extensions that inject or remove style sheets (Dark Reader's dynamic mode) */
+    new MutationObserver(queueRerender)
+      .observe(document.head, { childList: true });
 
     /* uptime since Sept 2021 */
     var up = document.getElementById('uptime');
