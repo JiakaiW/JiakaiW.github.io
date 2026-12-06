@@ -120,8 +120,6 @@ a:hover { border-bottom-color: var(--ink); }
 }
 .latest b { color: var(--ink-2); font-weight: 600; }
 
-.status { margin: 0 0 26px; font-size: 13px; color: var(--ink); }
-
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* portrait card */

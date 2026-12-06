@@ -15,8 +15,6 @@ title: Home
       <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a></p>
       <p class="thesis">Superconducting qubit design and hardware-aware quantum error correction.</p>
 
-      <p class="status"><span class="blinker"></span>Open to summer 2027 internships</p>
-
       <div class="actions">
         <a class="btn primary" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a>
         <a class="btn" href="https://github.com/JiakaiW" target="_blank" rel="noopener">GitHub_</a>
