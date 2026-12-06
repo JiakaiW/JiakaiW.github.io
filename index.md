@@ -12,16 +12,9 @@ title: Home
         <span class="cursor" aria-hidden="true"></span>
       </div>
       <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jiakai Wang</h1>
-      <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a></p>
+      <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a><a class="btn primary sm role-btn" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a></p>
       <p class="thesis">Designing scalable, hardware-efficient fluxonium QPUs keeps me up at night.</p>
 
-      <div class="actions">
-        <a class="btn primary" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a>
-        <a class="btn" href="https://github.com/JiakaiW" target="_blank" rel="noopener">GitHub_</a>
-        <a class="btn" href="https://www.linkedin.com/in/jiakaiW/" target="_blank" rel="noopener">LinkedIn_</a>
-        <a class="btn" href="mailto:jwang2648@wisc.edu">Mail_</a>
-        <button class="btn" id="theme-toggle" aria-label="Toggle light/dark theme">Invert_</button>
-      </div>
     </div>
 
     <aside class="card">
@@ -38,13 +31,25 @@ title: Home
   </div>
   <h2 class="sec-title"><span class="prompt">&gt;</span>Research</h2>
 
-  <div class="cards">
-    {% for card in site.data.cards %}{% if card.tag == 'research' %}{% include pcard.html card=card %}{% endif %}{% endfor %}
+  <p class="lead">Three layers of one fluxonium processor.</p>
+
+  <div class="stages">
+    {% for st in site.data.stages %}{% assign sc = site.data.cards | where: "stage", st.id %}
+    <div class="stage" style="--n: {{ sc.size }}">
+      <div class="stage-head">
+        <span class="stage-num">{{ st.num }}</span><span class="stage-title">{{ st.title }}</span>
+        <p class="stage-line">{{ st.line }}</p>
+      </div>
+      <div class="cards stage-cards">
+        {% for card in sc %}{% include pcard.html card=card %}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
   </div>
 
-  {% assign older = site.data.cards | where_exp: "c", "c.tag != 'research'" %}
+  {% assign older = site.data.cards | where_exp: "c", "c.stage == nil" %}
   <details class="older" open>
-    <summary><span class="caret">&gt;</span>Earlier projects and tutorials (from the era with less powerful AI)<span class="count">code &amp; tutorials · {{ older.size }}</span></summary>
+    <summary><span class="caret">&gt;</span>Earlier projects and tutorials (from the era with less powerful AI)<span class="count">{{ older.size }} items</span></summary>
     <div class="cards">
       {% for card in older %}{% include pcard.html card=card %}{% endfor %}
     </div>
@@ -55,6 +60,11 @@ title: Home
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 JIAKAI WANG</span>
-    <span class="num">MADISON, WI · UTC−5</span>
+    <span class="foot-links">
+      <a class="btn sm" href="https://github.com/JiakaiW" target="_blank" rel="noopener">GitHub_</a>
+      <a class="btn sm" href="https://www.linkedin.com/in/jiakaiW/" target="_blank" rel="noopener">LinkedIn_</a>
+      <a class="btn sm" href="mailto:jwang2648@wisc.edu">Mail_</a>
+      <button class="btn sm" id="theme-toggle" aria-label="Toggle light/dark theme">Invert_</button>
+    </span>
   </div>
 </footer>

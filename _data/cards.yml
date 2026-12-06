@@ -6,6 +6,7 @@
 - id: fluxonium-erasure
   title: FLUXONIUM ERASURE
   tag: research
+  stage: qubit
   badge: PRX QUANTUM
   glyph: flux-erasure
   desc: Erasure conversion in integer fluxonium qubits, with Mencia, Manucharyan, Vavilov.
@@ -38,6 +39,7 @@
 - id: ftf-cz
   title: FLUXONIUM CZ VIA TRANSMONS
   tag: research
+  stage: gates
   glyph: ftf-circuit
   desc: CZ gates for fluxonium qubits coupled through fixed-frequency transmons, with weak, local hybridization. With Lu, Dimitrov, Wang, Vavilov.
   meta: manuscript in preparation
@@ -46,10 +48,20 @@
 - id: gf-ifq-gate
   title: TWO-QUBIT GATE FOR IFQ
   tag: research
+  stage: gates
   glyph: gf-gate-blackbox
   desc: Two-qubit gates for integer fluxonium (IFQ) qubits.
   meta: manuscripts in preparation
   nolink: IN PREP
+
+- id: processor-lattice
+  title: LATTICE-SCALE DESIGN
+  tag: research
+  stage: processor
+  glyph: node-grid
+  desc: Crosstalk, frequency allocation and yield when many fluxonium qubits share a chip.
+  meta: in progress
+  nolink: IN PROGRESS
 
 - id: undergrad-guide
   title: SC QUBIT SIM GUIDE

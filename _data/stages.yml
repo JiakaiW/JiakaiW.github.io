@@ -1,0 +1,14 @@
+# Research layers on the homepage. A card joins a layer through its `stage` field in cards.yml;
+# research cards without a stage go to the "Earlier projects" section.
+- id: qubit
+  num: "01"
+  title: Qubit
+  line: Make the qubit's dominant errors detectable.
+- id: gates
+  num: "02"
+  title: Gates
+  line: Fast, high-fidelity two-qubit gates between fluxonium qubits.
+- id: processor
+  num: "03"
+  title: Processor
+  line: Keep gates clean when many qubits share a chip.
