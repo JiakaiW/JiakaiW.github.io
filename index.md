@@ -13,7 +13,7 @@ title: Home
       </div>
       <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jiakai Wang</h1>
       <p class="role">Physics PhD — UW-Madison with <a href="https://mvavilov.github.io/" target="_blank" rel="noopener">Maxim Vavilov</a></p>
-      <p class="thesis">Superconducting qubit design and hardware-aware quantum error correction.</p>
+      <p class="thesis">Designing scalable, hardware-efficient fluxonium QPUs keeps me up at night.</p>
 
       <div class="actions">
         <a class="btn primary" href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank">Resume_</a>
