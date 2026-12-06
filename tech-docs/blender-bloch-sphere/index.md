@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: Dephasing in bloch sphere in Blender
 description: Photon-shot noise visualized.
 thumbnail: /tech-docs/blender-bloch-sphere/bloch_sphere.gif

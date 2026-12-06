@@ -1,0 +1,400 @@
+/* ============================================================
+   dotmatrix.js — dot-grid rendering engine + homepage behavior
+   Cell values: 0 empty · 1 filled · 2 small · 3 ring · 4 control (2x)
+   Glyph thumbnails render into any element with [data-glyph].
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var RANK = { 0: 0, 2: 1, 3: 2, 1: 3, 4: 4 };
+  var FIGS = [];
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  /* ── engine ── */
+  function DotFig(host, cols, rows, pitch, drawFn) {
+    this.host = typeof host === 'string' ? document.getElementById(host) : host;
+    this.cols = cols; this.rows = rows; this.pitch = pitch;
+    this.drawFn = drawFn;
+    this.cells = new Uint8Array(cols * rows);
+    this.canvas = document.createElement('canvas');
+    this.host.insertBefore(this.canvas, this.host.firstChild);
+    this.progress = 0;
+    this.queued = false;
+    FIGS.push(this);
+    this.build();
+    this.layout();
+  }
+  DotFig.prototype.set = function (x, y, v) {
+    v = v || 1;
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return;
+    var i = y * this.cols + x;
+    if (RANK[v] > RANK[this.cells[i]]) this.cells[i] = v;
+  };
+  DotFig.prototype.hline = function (x0, x1, y, v) {
+    for (var x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) this.set(x, y, v);
+  };
+  DotFig.prototype.vline = function (x, y0, y1, v) {
+    for (var y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) this.set(x, y, v);
+  };
+  DotFig.prototype.rect = function (x0, y0, x1, y1, v) {
+    this.hline(x0, x1, y0, v); this.hline(x0, x1, y1, v);
+    this.vline(x0, y0, y1, v); this.vline(x1, y0, y1, v);
+  };
+  DotFig.prototype.line = function (x0, y0, x1, y1, v) {
+    var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+    for (var i = 0; i <= n; i++) this.set(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, v);
+  };
+  DotFig.prototype.curve = function (fn, x0, x1, v, dx) {
+    dx = dx || 0.2;
+    for (var x = x0; x <= x1; x += dx) this.set(x, fn(x), v);
+  };
+  DotFig.prototype.build = function () {
+    this.cells.fill(0);
+    this.drawFn(this);
+  };
+  DotFig.prototype.layout = function () {
+    var dpr = window.devicePixelRatio || 1;
+    var w = this.cols * this.pitch, h = this.rows * this.pitch;
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
+    this.canvas.style.width = w + 'px';
+    this.canvas.style.height = h + 'px';
+    this.render();
+  };
+  DotFig.prototype.render = function () {
+    var ctx = this.canvas.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    var p = this.pitch;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, this.cols * p, this.rows * p);
+    var ink = cssVar('--ink');
+    ctx.fillStyle = ink;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1, p * 0.14);
+    var lim = this.progress;
+    for (var y = 0; y < this.rows; y++) {
+      for (var x = 0; x < this.cols; x++) {
+        if (x > lim) continue;
+        var v = this.cells[y * this.cols + x];
+        if (!v) continue;
+        var cx = x * p + p / 2, cy = y * p + p / 2;
+        ctx.beginPath();
+        if (v === 1)      { ctx.arc(cx, cy, p * 0.34, 0, 6.2832); ctx.fill(); }
+        else if (v === 2) { ctx.arc(cx, cy, p * 0.17, 0, 6.2832); ctx.fill(); }
+        else if (v === 3) { ctx.arc(cx, cy, p * 0.30, 0, 6.2832); ctx.stroke(); }
+        else if (v === 4) { ctx.arc(cx, cy, p * 0.68, 0, 6.2832); ctx.fill(); }
+      }
+    }
+    if (lim < this.cols) {
+      ctx.globalAlpha = 0.35;
+      ctx.fillRect(lim * p + p / 2, 0, 1, this.rows * p);
+      ctx.globalAlpha = 1;
+    }
+  };
+  DotFig.prototype.print = function () {
+    var self = this;
+    if (reduceMotion) { self.progress = self.cols; self.render(); return; }
+    var dur = Math.min(1200, self.cols * 9);
+    var t0 = performance.now();
+    function tick(t) {
+      var k = Math.min(1, (t - t0) / dur);
+      self.progress = Math.floor(self.cols * (1 - Math.pow(1 - k, 2)));
+      self.render();
+      if (k < 1) requestAnimationFrame(tick);
+      else { self.progress = self.cols; self.render(); }
+    }
+    requestAnimationFrame(tick);
+  };
+
+  /* ── circuit primitives ── */
+  function ground(f, x, y) {
+    f.vline(x, y + 1, y + 2);
+    f.hline(x - 4, x + 4, y + 3);
+    f.hline(x - 2, x + 2, y + 4);
+    f.set(x, y + 5, 1);
+  }
+  function jjBoxed(f, cx, cy, half) {
+    half = half || 4;
+    f.rect(cx - half, cy - half, cx + half, cy + half);
+    for (var i = 1; i < 2 * half; i++) {
+      f.set(cx - half + i, cy - half + i);
+      f.set(cx + half - i, cy - half + i);
+    }
+  }
+  function capV(f, x, y) { f.hline(x - 4, x + 4, y - 1); f.hline(x - 4, x + 4, y + 1); }
+  function capH(f, x, y) { f.vline(x - 1, y - 3, y + 3); f.vline(x + 1, y - 3, y + 3); }
+  function coil(f, x, y0, y1) {
+    var off = [-1, 0, 1, 0];
+    var i = 0;
+    for (var y = y0; y <= y1; y++, i++) f.set(x + off[i % 4], y, 1);
+    f.set(x, y0, 1); f.set(x, y1, 1);
+  }
+  function circleDots(f, cx, cy, r, v) {
+    var steps = Math.max(16, Math.round(r * 8));
+    for (var i = 0; i < steps; i++) {
+      var a = i / steps * 6.2832;
+      f.set(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.96, v || 1);
+    }
+  }
+
+  /* ── 5×7 dot font (subset for the hero name) ── */
+  var FONT = {
+    'A': ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+    'G': ['.###.', '#...#', '#....', '#.###', '#...#', '#...#', '.###.'],
+    'I': ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+    'J': ['....#', '....#', '....#', '....#', '....#', '#...#', '.###.'],
+    'K': ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+    'N': ['#...#', '##..#', '#.#.#', '#.#.#', '#..##', '#...#', '#...#'],
+    'W': ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
+    ' ': ['...', '...', '...', '...', '...', '...', '...']
+  };
+  function drawText(f, x0, y0, text) {
+    var x = x0;
+    for (var i = 0; i < text.length; i++) {
+      var g = FONT[text[i]];
+      if (!g) continue;
+      for (var r = 0; r < 7; r++)
+        for (var c = 0; c < g[r].length; c++)
+          if (g[r][c] === '#') f.set(x + c, y0 + r, 1);
+      x += g[0].length + 1;
+    }
+  }
+  function textCols(text) {
+    var w = 0;
+    for (var i = 0; i < text.length; i++) { var g = FONT[text[i]]; if (g) w += g[0].length + 1; }
+    return w - 1;
+  }
+
+  /* ── fluxonium–transmon schematic, shared by the showpiece figure and a card glyph ── */
+  function drawCircuit(f) {
+    f.hline(10, 48, 8);
+    f.hline(10, 36, 30);
+    coil(f, 10, 9, 29);
+    f.vline(23, 8, 14); jjBoxed(f, 23, 19, 4); f.vline(23, 24, 30);
+    f.vline(36, 8, 16); capV(f, 36, 18); f.vline(36, 20, 30);
+    ground(f, 23, 30);
+    capH(f, 51, 8);
+    f.hline(54, 90, 8);
+    f.hline(73, 90, 30);
+    f.vline(73, 8, 14); jjBoxed(f, 73, 19, 4); f.vline(73, 24, 30);
+    f.vline(90, 8, 16); capV(f, 90, 18); f.vline(90, 20, 30);
+    ground(f, 81, 30);
+  }
+
+  /* ── fluxonium–transmon–fluxonium schematic (FTF card) ── */
+  function drawFTF(f) {
+    // left fluxonium: inductor, junction, shunt capacitor
+    f.hline(8, 40, 8); f.hline(8, 30, 30);
+    coil(f, 8, 9, 29);
+    f.vline(19, 8, 14); jjBoxed(f, 19, 19, 4); f.vline(19, 24, 30);
+    f.vline(30, 8, 16); capV(f, 30, 18); f.vline(30, 20, 30);
+    ground(f, 19, 30);
+    capH(f, 43, 8);
+    // transmon coupler: junction and shunt capacitor
+    f.hline(46, 77, 8); f.hline(54, 66, 30);
+    f.vline(54, 8, 14); jjBoxed(f, 54, 19, 4); f.vline(54, 24, 30);
+    f.vline(66, 8, 16); capV(f, 66, 18); f.vline(66, 20, 30);
+    ground(f, 60, 30);
+    capH(f, 80, 8);
+    // right fluxonium (mirror image)
+    f.hline(83, 115, 8); f.hline(93, 115, 30);
+    f.vline(93, 8, 16); capV(f, 93, 18); f.vline(93, 20, 30);
+    f.vline(104, 8, 14); jjBoxed(f, 104, 19, 4); f.vline(104, 24, 30);
+    coil(f, 115, 9, 29);
+    ground(f, 104, 30);
+  }
+
+  /* ── glyph registry: card thumbnails ──
+     Entry is either a draw function (default 40×40 grid, pitch 5)
+     or {cols, rows, pitch, draw} for custom geometry. */
+  var GLYPHS = {
+    'fluxonium-transmon': { cols: 104, rows: 42, pitch: 2.3, draw: drawCircuit },
+    'ftf-circuit': { cols: 124, rows: 42, pitch: 1.95, draw: drawFTF },
+    'toffoli-cnot': function (f) {
+      f.hline(4, 36, 10); f.hline(4, 36, 20); f.hline(4, 36, 30);
+      f.vline(14, 10, 33);
+      f.set(14, 10, 4); f.set(14, 20, 4);
+      circleDots(f, 14, 30, 3.2);
+      f.hline(11, 17, 30);
+      f.vline(26, 16, 30);
+      f.set(26, 30, 4);
+      circleDots(f, 26, 20, 3.2);
+      f.hline(23, 29, 20);
+    },
+    'mini-fluxonium': function (f) {
+      f.hline(8, 28, 10); f.hline(8, 28, 30);
+      coil(f, 8, 11, 29);
+      f.vline(19, 10, 14); jjBoxed(f, 19, 18, 3); f.vline(19, 22, 30);
+      f.vline(28, 10, 16); capV(f, 28, 18); f.vline(28, 20, 30);
+      ground(f, 14, 30);
+    },
+    'coupled-circuit': function (f) {
+      jjBoxed(f, 8, 20, 3);
+      f.hline(12, 18, 20);
+      capH(f, 20, 20);
+      f.hline(22, 28, 20);
+      jjBoxed(f, 32, 20, 3);
+    },
+    'avoided-crossing': function (f) {
+      for (var x = 3; x <= 37; x += 2) { f.set(x, 3, 2); f.set(x, 37, 2); }
+      for (var y = 3; y <= 37; y += 2) { f.set(3, y, 2); f.set(37, y, 2); }
+      function u(x) { var d = 0.45 * (x - 20); return 20 + d - Math.sqrt(d * d + 6.25); }
+      function l(x) { var d = 0.45 * (x - 20); return 20 + d + Math.sqrt(d * d + 6.25); }
+      f.curve(u, 6, 34, 1, 0.15);
+      f.curve(l, 6, 34, 1, 0.15);
+    },
+    'bloch-static': function (f) {
+      var i;
+      for (i = 0; i < 72; i++) {
+        var a = i / 72 * 6.2832;
+        f.set(20 + 13 * Math.cos(a), 22 + 13 * Math.sin(a), 2);
+        if (i % 2 === 0) f.set(20 + 13 * Math.cos(a), 22 + 3.6 * Math.sin(a), 2);
+      }
+      f.vline(20, 5, 22);                    /* z axis */
+      f.set(19, 6, 1); f.set(21, 6, 1);
+      f.line(20, 22, 10, 13);                /* state vector */
+      f.set(11, 15, 1); f.set(12, 13, 1);
+    },
+    'jj-chain': function (f) {
+      f.hline(3, 5, 20); f.hline(13, 16, 20); f.hline(24, 27, 20); f.hline(35, 37, 20);
+      jjBoxed(f, 9, 20, 3); jjBoxed(f, 20, 20, 3); jjBoxed(f, 31, 20, 3);
+    },
+    'node-grid': function (f) {
+      var cs = [10, 20, 30], i, j;
+      for (i = 0; i < 3; i++)
+        for (j = 0; j < 3; j++)
+          f.rect(cs[i] - 3, cs[j] - 3, cs[i] + 3, cs[j] + 3, 1);
+      for (i = 0; i < 3; i++) {              /* links */
+        f.hline(14, 16, cs[i], 2); f.hline(24, 26, cs[i], 2);
+        f.vline(cs[i], 14, 16, 2); f.vline(cs[i], 24, 26, 2);
+      }
+      for (i = -2; i <= 2; i++)              /* one running job: filled node */
+        f.hline(18, 22, 20 + i, 1);
+    },
+    'dot-graph': function (f) {
+      var nodes = [[8, 12], [16, 6], [27, 9], [34, 16], [12, 25], [22, 20], [31, 28], [9, 33], [24, 33]];
+      var edges = [[0, 1], [1, 2], [2, 3], [2, 5], [0, 4], [4, 5], [5, 6], [4, 7], [5, 8]];
+      var i;
+      for (i = 0; i < edges.length; i++) {
+        var a = nodes[edges[i][0]], b = nodes[edges[i][1]];
+        f.line(a[0], a[1], b[0], b[1], 2);
+      }
+      for (i = 0; i < nodes.length; i++) f.set(nodes[i][0], nodes[i][1], 4);
+    },
+    'conv-grid': function (f) {
+      for (var i = 0; i < 7; i++)
+        for (var j = 0; j < 7; j++)
+          f.set(5 + i * 5, 5 + j * 5, (i * 3 + j * 5) % 4 === 0 ? 1 : 2);
+      f.rect(13, 13, 27, 27, 1);             /* kernel window */
+    },
+    'bloch-anim': null /* handled specially below */
+  };
+
+  /* ── page init ── */
+  function init() {
+    /* hero name */
+    var nameHost = document.getElementById('fig-name');
+    if (nameHost) {
+      var NAME = nameHost.getAttribute('data-name') || 'JIAKAI WANG';
+      new DotFig(nameHost, textCols(NAME) + 2, 7, 10.5, function (f) { drawText(f, 1, 0, NAME); });
+    }
+
+    /* glyph thumbnails (bloch-anim may appear on multiple cards; one shared clock) */
+    var BF = window.__BLOCH_FRAMES__ || [];
+    var blochFigs = [];
+    var blochIdx = reduceMotion ? Math.floor(BF.length / 2) : 0;
+    function drawBlochFrame(f) {
+      var fr = BF[blochIdx];
+      if (!fr) return;
+      for (var y = 0; y < 72; y++)
+        for (var x = 0; x < 72; x++) {
+          var c = fr[y][x];
+          if (c === '0') f.set(x, y, 1);
+          else if (c === '1') f.set(x, y, 2);
+        }
+    }
+    document.querySelectorAll('[data-glyph]').forEach(function (el) {
+      var name = el.getAttribute('data-glyph');
+      if (name === 'bloch-anim') {
+        blochFigs.push(new DotFig(el, 72, 72, 3.4, drawBlochFrame));
+      } else if (typeof GLYPHS[name] === 'function') {
+        new DotFig(el, 40, 40, 5, GLYPHS[name]);
+      } else if (GLYPHS[name]) {
+        var g = GLYPHS[name];
+        new DotFig(el, g.cols, g.rows, g.pitch, g.draw);
+      }
+    });
+    if (!reduceMotion && BF.length > 1 && blochFigs.length) {
+      setInterval(function () {
+        blochIdx = (blochIdx + 1) % BF.length;
+        blochFigs.forEach(function (f) { f.build(); f.render(); });
+      }, 140);
+    }
+
+    /* card filter chips: click to filter, click again to clear (all visible) */
+    var chips = document.querySelectorAll('.chips button');
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var wasPressed = b.getAttribute('aria-pressed') === 'true';
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        if (!wasPressed) b.setAttribute('aria-pressed', 'true');
+        var want = wasPressed ? null : b.dataset.filter;
+        document.querySelectorAll('.pcard').forEach(function (c) {
+          c.hidden = want !== null && c.dataset.tag !== want;
+        });
+      });
+    });
+
+    /* theme toggle (pre-paint init lives in the layout head) */
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var next = cssVar('--scheme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('jw-theme', next); } catch (e) {}
+      });
+    }
+
+    /* hover: card thumbnails re-print */
+    document.querySelectorAll('.pcard').forEach(function (cardEl) {
+      cardEl.addEventListener('mouseenter', function () {
+        if (reduceMotion) return;
+        FIGS.forEach(function (f) {
+          if (cardEl.contains(f.canvas) && f.progress >= f.cols) { f.progress = 0; f.print(); }
+        });
+      });
+    });
+
+    /* print-in on scroll */
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        FIGS.forEach(function (f) {
+          if (f.host === e.target && !f.queued) { f.queued = true; f.print(); }
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.25 });
+    FIGS.forEach(function (f) { io.observe(f.host); });
+
+    /* re-render on theme change (dark is toggle-only; OS preference does not apply) */
+    function rerenderAll() { FIGS.forEach(function (f) { f.build(); f.render(); }); }
+    new MutationObserver(rerenderAll)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    /* uptime since Sept 2021 */
+    var up = document.getElementById('uptime');
+    if (up) {
+      var months = (new Date().getFullYear() - 2021) * 12 + new Date().getMonth() - 8;
+      up.textContent = Math.floor(months / 12) + 'y ' + (months % 12) + 'mo';
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

@@ -1,0 +1,96 @@
+# Homepage card grid — one entry per card, rendered by index.md.
+# glyph: name of a drawn thumbnail in assets/js/dotmatrix.js (GLYPHS registry),
+#        or "bloch-anim" for the animated dithered Bloch sphere.
+# tag:   research | code | tutorial  (drives the filter chips)
+
+- id: fluxonium-erasure
+  title: FLUXONIUM ERASURE
+  tag: research
+  glyph: bloch-anim
+  desc: Erasure conversion in integer fluxonium qubits, with Mencia, Manucharyan, Vavilov.
+  meta: PRX Quantum 7, 020339 (2026) · talks at APS March Meeting 2024–2026
+  links:
+    - label: PRXQ_
+      url: https://journals.aps.org/prxquantum/abstract/10.1103/jszm-48h7
+    - label: arXiv_
+      url: https://arxiv.org/abs/2603.21003
+    - label: Poster_
+      url: /projects/fluxonium_erasure/images/leakage_detection_poster.pdf
+    - label: Slides_
+      url: /projects/fluxonium_erasure/images/APSMM24_fluxonium.pdf
+
+- id: mfqec
+  title: MEASUREMENT-FREE QEC
+  tag: research
+  glyph: toffoli-cnot
+  desc: Fault-tolerant QEC with multi-qubit gates and no mid-circuit measurement.
+  meta: Phys. Rev. A 108, 062426 (2023) · talk at APS March Meeting 2024
+  links:
+    - label: PRA_
+      url: https://doi.org/10.1103/PhysRevA.108.062426
+    - label: arXiv_
+      url: https://arxiv.org/abs/2007.09804
+    - label: Slides_
+      url: /projects/mfqec/images/APSMM24_MFQEC.pdf
+
+- id: ftf-cz
+  title: FLUXONIUM CZ VIA TRANSMONS
+  tag: research
+  glyph: ftf-circuit
+  desc: CZ gates for fluxonium qubits coupled through fixed-frequency transmons, with weak, local hybridization. With Lu, Dimitrov, Wang, Vavilov.
+  meta: manuscript in preparation
+  nolink: IN PREP
+
+- id: undergrad-guide
+  title: SC QUBIT SIM GUIDE
+  tag: tutorial
+  glyph: avoided-crossing
+  desc: Intuitive guide to superconducting-qubit simulation — Hamiltonians to pulse control, for motivated undergrads.
+  links:
+    - label: Read_
+      url: /tech-docs/undergrad_guide/
+
+- id: bloch-blender
+  title: BLOCH SPHERE IN BLENDER
+  tag: tutorial
+  glyph: bloch-anim
+  desc: Photon-shot-noise dephasing visualized as an animated Bloch sphere rendered in Blender.
+  links:
+    - label: Read_
+      url: /tech-docs/blender-bloch-sphere/
+
+- id: jj-chain
+  title: JJ CHAIN VIZ
+  tag: tutorial
+  glyph: jj-chain
+  desc: A Blender script that renders a stylized Josephson-junction chain chip for talks and papers.
+  links:
+    - label: Read_
+      url: /tech-docs/blender-JJ-Chain/
+
+- id: docker-htcondor
+  title: DOCKER + HTCONDOR
+  tag: tutorial
+  glyph: node-grid
+  desc: Building images, pushing to Docker Hub, and submitting GPU/CPU jobs for large-scale QEC simulations.
+  links:
+    - label: Read_
+      url: /tech-docs/docker-htcondor/
+
+- id: quant-ph-graph
+  title: 70K QUANT-PH PAPERS
+  tag: code
+  glyph: dot-graph
+  desc: arXiv API + Semantic Scholar + HDBSCAN + ForceAtlas2 — a citation graph of quantum physics for LLM context.
+  links:
+    - label: Read_
+      url: /tech-docs/parsing-all-quant-ph-papers/
+
+- id: thumbnail-prediction
+  title: THUMBNAIL ENGAGEMENT
+  tag: code
+  glyph: conv-grid
+  desc: Fine-tuning MobileNetV3 on 209K video thumbnails to predict popularity.
+  links:
+    - label: Read_
+      url: /tech-docs/thumbnail-visual-engagement-prediction/

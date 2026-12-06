@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
     {% include head.html %}
     {% if page.glass_effects != false %}
@@ -10,16 +10,20 @@
     <script src="{{ '/assets/js/main.js' | asset_hash_versioned }}" type="module" defer></script>
 </head>
 <body{% if page.glass_effects == false %} data-glass-effects="false"{% endif %}>
+
+
+    {% include overlays.html %}
+
+    {% unless page.hide_header %}
     <header>
         {% include navigation.html %}
     </header>
-
-    {% include overlays.html %}
+    {% endunless %}
 
     <main>
         {{ content }}
     </main>
 
-    {% include footer.html %}
+    {% unless page.hide_footer %}{% include footer.html %}{% endunless %}
 </body>
 </html>

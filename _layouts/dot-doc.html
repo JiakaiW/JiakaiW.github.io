@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · Jiakai Wang</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('jw-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/dot-matrix.css' | asset_hash_versioned }}">
+  <link rel="stylesheet" href="{{ '/assets/css/dot-doc.css' | asset_hash_versioned }}">
+  {% if page.math %}{% include mathjax.html %}{% endif %}
+</head>
+<body>
+  <nav class="topnav">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="sq"></span>JW·</a>
+      <div class="navlinks">
+        <a href="/#work">Work</a>
+        <button class="btn sm" id="theme-toggle" aria-label="Toggle light/dark theme">Invert_</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="doc wrap">
+    <p class="doc-eyebrow">TECH DOC · JIAKAI WANG</p>
+    {{ content }}
+    <p class="doc-back"><a href="/#work">← back to all work</a></p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 JIAKAI WANG</span>
+      <span class="num">MADISON, WI · UTC−5</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var b = document.getElementById('theme-toggle');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var dark = getComputedStyle(document.documentElement).getPropertyValue('--scheme').trim() === 'dark';
+        var next = dark ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('jw-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

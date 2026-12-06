@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: Visualizing a chain of JJ
 description: JJ Chain visualized.
 thumbnail: /tech-docs/blender-JJ-Chain/JJ_Chain.png

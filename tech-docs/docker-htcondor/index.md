@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: Using Docker with HTCondor
 description: A comprehensive guide on how to use Docker containers with HTCondor for high-performance computing tasks.
 thumbnail: /tech-docs/docker-htcondor/docker_plugin.png

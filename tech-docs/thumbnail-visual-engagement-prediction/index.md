@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: Predicting Visual Engagement with fine-tuned MobileNetV3
 description:  Fine-tuning on video thumbnails to analyze visual patterns behind popularity.
 thumbnail: /tech-docs/thumbnail-visual-engagement-prediction/training_progress.png

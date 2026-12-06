@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: Parsing 70k quantum physics papers
 description: arxiv api + semantic scholar + clustering + visualization.
 thumbnail: /tech-docs/parsing-all-quant-ph-papers/clustering.jpg

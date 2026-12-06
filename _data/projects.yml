@@ -9,34 +9,17 @@
   url: /projects/fluxonium_erasure.html
   image: /projects/fluxonium_erasure/images/lvl_diagram.png
   status: completed
-  themes:
-    - superconducting
-
-- id: hpc-quantum
-  title: GPU Pauli frame QEC simulation
-  description: GPU-accelerated simulation tools for superconducting quantum circuits and coupled systems.
-  url: /projects/hpc.html
-  image: /projects/hpc/images/GPU_pauli_frame.png
-  status: completed
-  themes:
-    - qec
-
-
-- id: readout-simulation
-  title: Neural Network for detecting leakage in readout
-  description: Depending on experimentalist's need, we have a potential small project on implementing a neural network for detecting leakage in readout.
-  url: null
-  image: null
-  status: potential
+  year: 2026
   themes:
     - superconducting
 
 - id: pulse-optimization
-  title: Methodological paper on optimizing pulse sequences
-  description: We are writing a methodological paper on optimizing pulse sequences for superconducting qubits.
+  title: Optimizing pulse to reduce leakage
+  description: Potential project to optimize pulse sequences for reducing leakage in superconducting qubits.
   url: null
   image: null
   status: potential
+  year: 2027
   themes:
     - superconducting
 
@@ -47,24 +30,6 @@
   url: /projects/mfqec.html
   image: /projects/mfqec/images/circ_simple.png
   status: completed
+  year: 2023
   themes:
     - qec
-
-- id: tensor-manybody
-  title: Many-Body Quantum System Simulation
-  description: Using tensor networks to simulate strongly correlated quantum systems.
-  url: null
-  image: null
-  status: potential
-  themes:
-    - tensor
-
-
-- id: ML_pulse_optimization
-  title: ML pulse optimization
-  description: Using machine learning to optimize pulse sequences for superconducting qubits.
-  url: null
-  image: null
-  status: potential
-  themes:
-    - neural

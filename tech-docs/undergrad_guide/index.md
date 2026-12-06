@@ -1,5 +1,5 @@
 ---
-layout: tech-docs
+layout: dot-doc
 title: A Intuitive Guide to Superconducting Qubit Simulation
 description: Guide to superconducting qubit simulation for undergraduates.
 permalink: /tech-docs/undergrad_guide/

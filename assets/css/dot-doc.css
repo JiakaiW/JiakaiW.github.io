@@ -1,0 +1,91 @@
+/* ============================================================
+   Article styling for tech-doc pages (layout: dot-doc).
+   Builds on the dot-matrix.css tokens; scoped under .doc.
+   ============================================================ */
+.doc {
+  max-width: 760px;
+  padding-top: 42px;
+  padding-bottom: 30px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.doc-eyebrow {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-3); margin: 0 0 26px;
+}
+.doc h1 {
+  font-size: 24px; font-weight: 700; line-height: 1.35; letter-spacing: 0.01em;
+  margin: 0 0 18px; text-wrap: balance;
+}
+.doc h2 {
+  font-size: 17px; font-weight: 700; margin: 40px 0 12px;
+  padding-bottom: 8px;
+  background-image: radial-gradient(var(--ink-3) 1.1px, transparent 1.3px);
+  background-size: 7px 3px; background-position: 0 100%; background-repeat: repeat-x;
+}
+.doc h3 { font-size: 14.5px; font-weight: 700; margin: 28px 0 8px; }
+.doc h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin: 22px 0 6px; color: var(--ink-2); }
+.doc p { margin: 0 0 14px; color: var(--ink); }
+.doc a { border-bottom: 1px dotted var(--ink-3); }
+.doc a:hover { border-bottom-color: var(--ink); }
+.doc ul, .doc ol { margin: 0 0 14px; padding-left: 26px; }
+.doc li { margin-bottom: 5px; }
+.doc ul li::marker { content: "■  "; font-size: 8px; color: var(--ink-2); }
+.doc ol li::marker { color: var(--ink-2); font-weight: 700; }
+.doc strong { font-weight: 700; }
+.doc em { font-style: italic; }
+.doc hr {
+  height: 3px; border: 0; margin: 30px 0;
+  background-image: radial-gradient(var(--ink-3) 1.1px, transparent 1.3px);
+  background-size: 7px 3px; background-position: 0 50%; background-repeat: repeat-x;
+}
+
+.doc blockquote {
+  margin: 0 0 14px; padding: 10px 16px;
+  border-left: 3px solid var(--ink);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.doc blockquote p:last-child { margin-bottom: 0; }
+
+.doc code {
+  font-family: inherit; font-size: 0.92em;
+  background: var(--paper-2); border: 1px solid var(--ink-4);
+  padding: 1px 5px;
+}
+.doc pre {
+  background: var(--paper-2); border: 1px solid var(--line);
+  padding: 14px 16px; overflow-x: auto; margin: 0 0 16px;
+  font-size: 12.5px; line-height: 1.6;
+}
+.doc pre code { background: transparent; border: 0; padding: 0; }
+/* greyscale syntax highlighting: weight + shade instead of hue */
+.doc .highlight .k, .doc .highlight .kd, .doc .highlight .kn { font-weight: 700; }
+.doc .highlight .s, .doc .highlight .s1, .doc .highlight .s2 { color: var(--ink-2); font-style: italic; }
+.doc .highlight .c, .doc .highlight .c1, .doc .highlight .cm { color: var(--ink-3); }
+.doc .highlight .mi, .doc .highlight .mf { color: var(--ink-2); font-weight: 700; }
+.doc .highlight .nf, .doc .highlight .nc { font-weight: 700; }
+
+.doc img {
+  max-width: 100%; height: auto; display: block;
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+  filter: grayscale(1);
+}
+.doc img.full-width { width: 100%; }
+.doc video { max-width: 100%; border: 1px solid var(--line); margin: 0 0 16px; }
+
+.doc .table-wrap, .doc table { max-width: 100%; }
+.doc table {
+  border-collapse: collapse; width: 100%; margin: 0 0 16px;
+  font-size: 12.5px; display: block; overflow-x: auto;
+}
+.doc th {
+  text-align: left; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3); padding: 8px 12px; border-bottom: 1px solid var(--line);
+}
+.doc td { padding: 8px 12px; border-bottom: 1px dotted var(--ink-4); vertical-align: top; }
+
+.doc-back { margin-top: 44px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.doc-back a { color: var(--ink-2); border-bottom: none; }
+.doc-back a:hover { background: var(--ink); color: var(--paper); }

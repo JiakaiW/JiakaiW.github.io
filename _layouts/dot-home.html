@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · Jiakai Wang</title>
+  <meta name="description" content="Jiakai Wang — Physics PhD at UW-Madison. Superconducting qubit design and hardware-aware quantum error correction.">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <script>
+    /* pre-paint theme init: stored choice wins, else OS preference applies via CSS */
+    (function () {
+      try {
+        var t = localStorage.getItem('jw-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/dot-matrix.css' | asset_hash_versioned }}">
+</head>
+<body>
+{{ content }}
+<script src="{{ '/assets/js/bloch-frames.js' | asset_hash_versioned }}" defer></script>
+<script src="{{ '/assets/js/dotmatrix.js' | asset_hash_versioned }}" defer></script>
+</body>
+</html>
