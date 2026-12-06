@@ -363,7 +363,7 @@
       f.line(20, 22, 10, 13);                /* state vector */
       f.set(11, 15, 1); f.set(12, 13, 1);
     },
-    'jj-chain': { cols: 120, rows: 67, pitch: 2, draw: drawJJRender, ink: '#17171B', paper: '#F0EFEB' },
+    'jj-chain': { cols: 120, rows: 120, pitch: 2.4, draw: drawJJRender, ink: '#17171B', paper: '#F0EFEB' },  /* square, larger than the tile: scales down to fill it */
     'node-grid': function (f) {
       var cs = [10, 20, 30], i, j;
       for (i = 0; i < 3; i++)

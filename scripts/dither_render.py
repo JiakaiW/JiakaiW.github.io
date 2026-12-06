@@ -4,7 +4,7 @@
 By default ink follows brightness; --invert makes ink follow darkness (a positive print in the
 light theme).  The JJ chain card uses:
   python3 scripts/dither_render.py tech-docs/blender-JJ-Chain/JJ_Chain_2026.png \
-      assets/js/jj-render-frame.js --crop 0 150 1100 760 --cols 120 --invert --small 0.45
+      assets/js/jj-render-frame.js --crop 150 60 870 780 --cols 120 --invert --small 0.45
 Cell codes: 0 = full dot, 1 = small dot, 2 = empty.
 """
 import argparse
