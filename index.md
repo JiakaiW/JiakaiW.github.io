@@ -3,18 +3,6 @@ layout: dot-home
 title: Home
 ---
 
-<!-- ══════════════ TOPNAV ══════════════ -->
-<nav class="topnav">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="sq"></span>JW·</a>
-    <div class="navlinks">
-      <a href="#work">Work</a>
-      <a href="{{ '/assets/Jiakai_resume.pdf' | asset_hash_versioned }}" target="_blank" rel="noopener">Resume</a>
-      <button class="btn sm" id="theme-toggle" aria-label="Toggle light/dark theme">Invert_</button>
-    </div>
-  </div>
-</nav>
-
 <!-- ══════════════ HERO ══════════════ -->
 <header class="hero" id="top">
   <div class="wrap hero-grid">
@@ -49,6 +37,7 @@ title: Home
         <a class="btn" href="https://github.com/JiakaiW" target="_blank" rel="noopener">GitHub_</a>
         <a class="btn" href="https://www.linkedin.com/in/jiakaiW/" target="_blank" rel="noopener">LinkedIn_</a>
         <a class="btn" href="mailto:jwang2648@wisc.edu">Mail_</a>
+        <button class="btn" id="theme-toggle" aria-label="Toggle light/dark theme">Invert_</button>
       </div>
     </div>
 
