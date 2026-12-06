@@ -9,12 +9,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <script>
-    /* pre-paint theme init: stored choice wins, else OS preference applies via CSS */
+    /* pre-paint theme init: follow the system's light/dark setting unless the visitor chose
+       otherwise with Invert_ (stored as 'jw-theme'); keep following system changes live. */
     (function () {
-      try {
-        var t = localStorage.getItem('jw-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      var root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function stored() {
+        try { var t = localStorage.getItem('jw-theme'); return (t === 'light' || t === 'dark') ? t : null; }
+        catch (e) { return null; }
+      }
+      function apply() { root.dataset.theme = stored() || (mq && mq.matches ? 'dark' : 'light'); }
+      apply();
+      if (mq) {
+        var onChange = function () { if (!stored()) apply(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+      }
     })();
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/dot-matrix.css' | asset_hash_versioned }}">

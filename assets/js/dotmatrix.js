@@ -458,9 +458,12 @@
     var toggle = document.getElementById('theme-toggle');
     if (toggle) {
       toggle.addEventListener('click', function () {
-        var next = cssVar('--scheme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('jw-theme', next); } catch (e) {}
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        /* choosing the system's own setting clears the override, so the page follows the system again */
+        try { if (next === sys) localStorage.removeItem('jw-theme'); else localStorage.setItem('jw-theme', next); } catch (e) {}
+        root.dataset.theme = next;
       });
     }
 
@@ -497,7 +500,7 @@
       });
     });
 
-    /* re-render on theme change (dark is toggle-only; OS preference does not apply) */
+    /* re-render on theme change (system setting or Invert_) */
     function rerenderAll() { FIGS.forEach(function (f) { f.build(); f.render(); }); }
     var rerenderQueued = false;
     function queueRerender() {
