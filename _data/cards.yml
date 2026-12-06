@@ -42,10 +42,10 @@
   nolink: IN PREP
 
 - id: gf-ifq-gate
-  title: TWO-QUBIT GATE FOR G⁠–⁠F IFQ
+  title: TWO-QUBIT GATE FOR IFQ
   tag: research
   glyph: gf-gate-blackbox
-  desc: Two-qubit gates for g–f integer fluxonium qubits.
+  desc: Two-qubit gates for integer fluxonium (IFQ) qubits.
   meta: manuscripts in preparation
   nolink: IN PREP
 

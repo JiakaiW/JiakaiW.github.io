@@ -87,7 +87,6 @@ title: Home
 <footer class="footer">
   <div class="wrap">
     <span>© 2026 JIAKAI WANG</span>
-    <span>PRINTED FROM ONE DOT GRID · NO COLOR USED ON THIS PAGE</span>
     <span class="num">MADISON, WI · UTC−5</span>
   </div>
 </footer>
